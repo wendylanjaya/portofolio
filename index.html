@@ -325,21 +325,66 @@
       transform: translateY(-2px);
     }
 
-    /* HERO RIGHT: CLEAN PHOTO TANPA FRAME & TANPA SAKURA */
+    /* HERO RIGHT: PHOTO + CHIBI STICKER (TANPA FRAME & TANPA SAKURA) */
     .hero-image {
       min-width: 0;
       width: 100%;
       max-width: 400px;
       margin-left: auto;
+      position: relative;
     }
 
-    .hero-image img {
+    .hero-image .main-photo {
       width: 100%;
       height: 430px;
       object-fit: cover;
       object-position: top;
       border-radius: 20px;
       box-shadow: var(--shadow);
+    }
+
+    .chibi-sticker {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .chibi-bubble {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      margin-bottom: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .chibi-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      right: 26px;
+      width: 8px;
+      height: 8px;
+      background: var(--bg);
+      border-right: 1.5px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .chibi-sticker img {
+      width: 112px;
+      height: auto;
+      filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.25));
     }
 
     /* SECTIONS */
@@ -646,8 +691,17 @@
         max-width: 330px;
       }
 
-      .hero-image img {
+      .hero-image .main-photo {
         height: 360px;
+      }
+
+      .chibi-sticker {
+        right: -14px;
+        bottom: -18px;
+      }
+
+      .chibi-sticker img {
+        width: 96px;
       }
 
       .about-grid {
@@ -693,7 +747,7 @@
 
       .hero-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 30px;
+        gap: 34px;
       }
 
       .hero-image {
@@ -702,7 +756,7 @@
         margin: 0 auto;
       }
 
-      .hero-image img {
+      .hero-image .main-photo {
         height: 330px;
       }
 
@@ -737,8 +791,22 @@
         max-width: 300px;
       }
 
-      .hero-image img {
+      .hero-image .main-photo {
         height: 290px;
+      }
+
+      .chibi-sticker {
+        right: -8px;
+        bottom: -14px;
+      }
+
+      .chibi-bubble {
+        font-size: 0.62rem;
+        padding: 3px 8px;
+      }
+
+      .chibi-sticker img {
+        width: 82px;
       }
 
       .hero-buttons {
@@ -836,7 +904,12 @@
           </div>
 
           <div class="hero-image">
-            <img src="IMG_3379.JPG" alt="Wendy Lanjaya">
+            <img src="IMG_3379.JPG" alt="Wendy Lanjaya" class="main-photo">
+
+            <div class="chibi-sticker" aria-hidden="true">
+              <div class="chibi-bubble">Data & UI/UX! ✦</div>
+              <img src="IMG_2480.png" alt="Wendy Chibi">
+            </div>
           </div>
 
         </div>
