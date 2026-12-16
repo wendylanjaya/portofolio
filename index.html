@@ -87,7 +87,7 @@
       z-index: 2;
     }
 
-    /* FALLING LAVENDER SAKURA PETALS */
+    /* FALLING LAVENDER PETALS */
     .sakura-layer {
       position: fixed;
       inset: 0;
@@ -325,53 +325,21 @@
       transform: translateY(-2px);
     }
 
-    /* HERO RIGHT: CLEAN PHOTO + SAKURA ACCENT */
-    .hero-visual {
+    /* HERO RIGHT: CLEAN PHOTO TANPA FRAME & TANPA SAKURA */
+    .hero-image {
       min-width: 0;
-      position: relative;
-      padding: 14px;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       margin-left: auto;
     }
 
-    .hero-photo-frame {
-      position: relative;
-      border-radius: 26px;
-      padding: 8px;
-      background: linear-gradient(145deg, rgba(216, 180, 248, 0.5), rgba(255, 255, 255, 0.7));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    [data-theme="dark"] .hero-photo-frame {
-      background: linear-gradient(145deg, rgba(139, 111, 203, 0.35), rgba(28, 24, 41, 0.75));
-    }
-
-    .hero-photo-frame img {
+    .hero-image img {
       width: 100%;
-      height: 420px;
+      height: 430px;
       object-fit: cover;
       object-position: top;
       border-radius: 20px;
-    }
-
-    .sakura-branch-top {
-      position: absolute;
-      top: -26px;
-      right: -18px;
-      width: 165px;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .sakura-branch-bottom {
-      position: absolute;
-      bottom: -20px;
-      left: -18px;
-      width: 130px;
-      pointer-events: none;
-      z-index: 4;
+      box-shadow: var(--shadow);
     }
 
     /* SECTIONS */
@@ -674,24 +642,12 @@
         gap: 28px;
       }
 
-      .hero-visual {
-        max-width: 340px;
+      .hero-image {
+        max-width: 330px;
       }
 
-      .hero-photo-frame img {
-        height: 350px;
-      }
-
-      .sakura-branch-top {
-        width: 135px;
-        top: -20px;
-        right: -12px;
-      }
-
-      .sakura-branch-bottom {
-        width: 110px;
-        bottom: -16px;
-        left: -12px;
+      .hero-image img {
+        height: 360px;
       }
 
       .about-grid {
@@ -737,17 +693,16 @@
 
       .hero-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 34px;
+        gap: 30px;
       }
 
-      .hero-visual {
+      .hero-image {
         order: -1;
         max-width: 360px;
         margin: 0 auto;
-        padding: 10px;
       }
 
-      .hero-photo-frame img {
+      .hero-image img {
         height: 330px;
       }
 
@@ -778,25 +733,12 @@
         padding: 6px 12px;
       }
 
-      .hero-visual {
+      .hero-image {
         max-width: 300px;
-        padding: 6px;
       }
 
-      .hero-photo-frame img {
-        height: 285px;
-      }
-
-      .sakura-branch-top {
-        width: 115px;
-        top: -16px;
-        right: -6px;
-      }
-
-      .sakura-branch-bottom {
-        width: 95px;
-        bottom: -14px;
-        left: -6px;
+      .hero-image img {
+        height: 290px;
       }
 
       .hero-buttons {
@@ -834,7 +776,7 @@
 
 <body>
 
-  <!-- FALLING LAVENDER SAKURA PETALS -->
+  <!-- FALLING LAVENDER PETALS -->
   <div class="sakura-layer" aria-hidden="true">
     <span class="petal"></span>
     <span class="petal"></span>
@@ -893,51 +835,8 @@
             </div>
           </div>
 
-          <div class="hero-visual">
-            <!-- Top Right Lavender Sakura Branch -->
-            <svg class="sakura-branch-top" viewBox="0 0 200 140" fill="none" aria-hidden="true">
-              <path d="M195 10 C150 28, 115 35, 65 55 M135 32 C118 15, 95 12, 78 16 M110 40 C95 62, 75 75, 52 82" stroke="#7c638c" stroke-width="3" stroke-linecap="round"/>
-              <g transform="translate(65,55)">
-                <circle cx="0" cy="-8" r="7" fill="#e6ccff"/><circle cx="8" cy="-2" r="7" fill="#f3d9fa"/>
-                <circle cx="5" cy="7" r="7" fill="#d8b4f8"/><circle cx="-5" cy="7" r="7" fill="#e6ccff"/>
-                <circle cx="-8" cy="-2" r="7" fill="#f3d9fa"/><circle cx="0" cy="0" r="3.5" fill="#9b7ede"/>
-              </g>
-              <g transform="translate(115,34) scale(1.15)">
-                <circle cx="0" cy="-8" r="7" fill="#f3d9fa"/><circle cx="8" cy="-2" r="7" fill="#d8b4f8"/>
-                <circle cx="5" cy="7" r="7" fill="#e6ccff"/><circle cx="-5" cy="7" r="7" fill="#f3d9fa"/>
-                <circle cx="-8" cy="-2" r="7" fill="#d8b4f8"/><circle cx="0" cy="0" r="3.5" fill="#8b6fcb"/>
-              </g>
-              <g transform="translate(158,20) scale(0.95)">
-                <circle cx="0" cy="-8" r="7" fill="#d8b4f8"/><circle cx="8" cy="-2" r="7" fill="#f3d9fa"/>
-                <circle cx="5" cy="7" r="7" fill="#e6ccff"/><circle cx="-5" cy="7" r="7" fill="#d8b4f8"/>
-                <circle cx="-8" cy="-2" r="7" fill="#e6ccff"/><circle cx="0" cy="0" r="3.5" fill="#9b7ede"/>
-              </g>
-              <g transform="translate(80,16) scale(0.85)">
-                <circle cx="0" cy="-8" r="7" fill="#f3d9fa"/><circle cx="8" cy="-2" r="7" fill="#e6ccff"/>
-                <circle cx="5" cy="7" r="7" fill="#d8b4f8"/><circle cx="-5" cy="7" r="7" fill="#f3d9fa"/>
-                <circle cx="-8" cy="-2" r="7" fill="#e6ccff"/><circle cx="0" cy="0" r="3.5" fill="#8b6fcb"/>
-              </g>
-            </svg>
-
-            <!-- Main Photo Frame (Foto Asli Tetap Ada) -->
-            <div class="hero-photo-frame">
-              <img src="IMG_3379.JPG" alt="Wendy Lanjaya">
-            </div>
-
-            <!-- Bottom Left Sakura Accent -->
-            <svg class="sakura-branch-bottom" viewBox="0 0 150 110" fill="none" aria-hidden="true">
-              <path d="M8 95 C42 75, 72 68, 115 72 M45 77 C52 55, 68 42, 85 38" stroke="#7c638c" stroke-width="2.8" stroke-linecap="round"/>
-              <g transform="translate(46,75) scale(1.1)">
-                <circle cx="0" cy="-8" r="7" fill="#e6ccff"/><circle cx="8" cy="-2" r="7" fill="#f3d9fa"/>
-                <circle cx="5" cy="7" r="7" fill="#d8b4f8"/><circle cx="-5" cy="7" r="7" fill="#e6ccff"/>
-                <circle cx="-8" cy="-2" r="7" fill="#f3d9fa"/><circle cx="0" cy="0" r="3.5" fill="#8b6fcb"/>
-              </g>
-              <g transform="translate(84,40) scale(0.9)">
-                <circle cx="0" cy="-8" r="7" fill="#f3d9fa"/><circle cx="8" cy="-2" r="7" fill="#d8b4f8"/>
-                <circle cx="5" cy="7" r="7" fill="#e6ccff"/><circle cx="-5" cy="7" r="7" fill="#f3d9fa"/>
-                <circle cx="-8" cy="-2" r="7" fill="#d8b4f8"/><circle cx="0" cy="0" r="3.5" fill="#9b7ede"/>
-              </g>
-            </svg>
+          <div class="hero-image">
+            <img src="IMG_3379.JPG" alt="Wendy Lanjaya">
           </div>
 
         </div>
