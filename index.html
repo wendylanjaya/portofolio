@@ -228,16 +228,16 @@
       position: relative;
     }
 
-    /* BATANG DARI DINDING KANAN PALING KANAN, MENJULUR KE ATAS & KIRI */
+    /* SAKURA KANAN ATAS: BATANG DI KANAN, BUNGANYA MENJULUR KE KIRI-ATAS */
     .sakura-top-right {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: clamp(230px, 25vw, 340px);
+      top: 24px;
+      right: 12px;
+      width: clamp(210px, 24vw, 310px);
       z-index: 6;
       pointer-events: none;
-      transform: scaleX(-1) rotate(12deg);
-      transform-origin: right top;
+      transform: scaleX(-1) rotate(-14deg);
+      transform-origin: center center;
       filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.16));
     }
 
@@ -699,7 +699,9 @@
       }
 
       .sakura-top-right {
-        width: clamp(180px, 26vw, 250px);
+        width: clamp(170px, 24vw, 230px);
+        top: 16px;
+        right: 8px;
       }
 
       .hero-grid {
@@ -766,7 +768,9 @@
       }
 
       .sakura-top-right {
-        width: 175px;
+        width: 160px;
+        top: 12px;
+        right: 6px;
       }
 
       .hero-grid {
@@ -807,7 +811,9 @@
       }
 
       .sakura-top-right {
-        width: 145px;
+        width: 135px;
+        top: 10px;
+        right: 4px;
       }
 
       .eyebrow {
