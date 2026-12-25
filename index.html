@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,7 +55,7 @@
     }
 
     body {
-      font-family: "Inter", sans-serif;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       background-color: var(--bg);
       background-image: var(--bg-gradient);
       background-attachment: fixed;
@@ -67,7 +67,7 @@
     }
 
     h1, h2, h3 {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Grotesk", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     }
 
     a {
@@ -293,6 +293,62 @@
 
     .menu-btn {
       display: none;
+    }
+
+    /* LANGUAGE SWITCHER */
+    .lang-switch {
+      position: relative;
+    }
+
+    .lang-switch svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 160px;
+      padding: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .lang-menu.active {
+      display: block;
+    }
+
+    .lang-menu button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lang-menu button:hover {
+      background: var(--accent-light);
+    }
+
+    .lang-menu button[aria-pressed="true"] {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-menu button[aria-pressed="true"]::after {
+      content: "✓";
     }
 
     /* HERO */
@@ -944,7 +1000,7 @@
 
   <!-- FLOATING PEEKING CHIBI GUIDE -->
   <div class="chibi-guide" aria-hidden="true">
-    <div class="chibi-guide-bubble" id="chibiBubble">Hi! Data & UI/UX ✦</div>
+    <div class="chibi-guide-bubble" id="chibiBubble">Hi, saya Wendy Lanjaya! ✦</div>
     <img src="chibi-peek.png" alt="Wendy Chibi Guide">
   </div>
 
@@ -954,14 +1010,27 @@
       <nav>
         <a href="#home" class="logo">Wendy Lanjaya</a>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#about">Tentang</a></li>
-          <li><a href="#skills">Skill</a></li>
-          <li><a href="#projects">Karya</a></li>
-          <li><a href="#certificates">Sertifikat</a></li>
-          <li><a href="CV Wendy Lanjaya.pdf" target="_blank">CV</a></li>
-          <li><a href="#contact">Kontak</a></li>
+          <li><a href="#about" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skill</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Karya</a></li>
+          <li><a href="#certificates" data-i18n="nav.certs">Sertifikat</a></li>
+          <li><a href="CV Wendy Lanjaya.pdf" target="_blank" data-i18n="nav.cv">CV</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
         </ul>
         <div class="nav-actions">
+          <div class="lang-switch" id="langSwitch">
+            <button class="theme-btn" id="langToggle" aria-label="Ganti bahasa / Change language / 切换语言" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/>
+              </svg>
+            </button>
+            <div class="lang-menu" id="langMenu">
+              <button type="button" data-lang="id" lang="id">Indonesia</button>
+              <button type="button" data-lang="en" lang="en">English</button>
+              <button type="button" data-lang="zh" lang="zh-CN">简体中文</button>
+            </div>
+          </div>
           <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">◐</button>
           <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
         </div>
@@ -971,20 +1040,20 @@
 
   <!-- HERO -->
   <main>
-    <section class="hero" id="home" data-chibi="Hi! Data & UI/UX ✦">
+    <section class="hero" id="home" data-chibi="Hi, saya Wendy Lanjaya! ✦">
       <img src="IMG_2486.png" alt="" class="sakura-top-right" aria-hidden="true">
       <img src="IMG_2486.png" alt="" class="sakura-bottom-left" aria-hidden="true">
 
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <div class="eyebrow">
+            <div class="eyebrow" data-i18n="hero.eyebrow">
               Computer Science • BINUS University
             </div>
 
             <h1>Wendy <span>Lanjaya</span><span class="title-petal" aria-hidden="true"></span></h1>
 
-            <p>
+            <p data-i18n="hero.text">
               Saya mahasiswa Computer Science yang tertarik pada
               <strong>Data Analytics & Data Visualization</strong>.
               Saya juga memiliki pengalaman dalam UI/UX dan web design
@@ -992,9 +1061,9 @@
             </p>
 
             <div class="hero-buttons">
-              <a href="#projects" class="btn btn-primary">Lihat Project →</a>
-              <a href="CV Wendy Lanjaya.pdf" target="_blank" class="btn btn-secondary">View CV</a>
-              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+              <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">Lihat Project →</a>
+              <a href="CV Wendy Lanjaya.pdf" target="_blank" class="btn btn-secondary" data-i18n="hero.cv">Lihat CV</a>
+              <a href="#contact" class="btn btn-secondary" data-i18n="hero.contact">Hubungi Saya</a>
             </div>
           </div>
 
@@ -1006,28 +1075,28 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" data-chibi="About Me ✦">
+    <section id="about" data-chibi="Tentang saya ✦">
       <div class="container">
         <div class="about-grid">
           <div class="about-text">
             <div class="section-title">
-              <span>01 — Tentang Saya</span>
-              <h2>About Me</h2>
+              <span data-i18n="about.label">01 — Profil</span>
+              <h2 data-i18n="about.title">Tentang Saya</h2>
             </div>
 
-            <p>
+            <p data-i18n="about.p1">
               Saya adalah mahasiswa Computer Science di BINUS University
               yang memiliki ketertarikan utama pada bidang
               <strong>Data Analytics</strong>.
             </p>
 
-            <p>
+            <p data-i18n="about.p2">
               Saya memiliki pengalaman mengerjakan project yang berkaitan
               dengan data cleaning, data analysis, dan data visualization
               menggunakan Python, SQL, Tableau, dan Power BI.
             </p>
 
-            <p>
+            <p data-i18n="about.p3">
               Selain data, saya juga tertarik dengan UI/UX dan web design.
               Saya menggunakan Figma serta HTML/CSS untuk membuat tampilan
               dan prototype yang sederhana dan mudah digunakan.
@@ -1035,14 +1104,14 @@
           </div>
 
           <div class="about-highlight">
-            <h3>What I Focus On</h3>
+            <h3 data-i18n="about.focus">Fokus Saya</h3>
             <ul>
-              <li>Data Analytics</li>
-              <li>Data Cleaning & Preparation</li>
-              <li>Data Visualization</li>
-              <li>Dashboard Development</li>
-              <li>UI/UX Design</li>
-              <li>Web Design</li>
+              <li data-i18n="term.analytics">Data Analytics</li>
+              <li data-i18n="term.prep">Data Cleaning & Preparation</li>
+              <li data-i18n="term.viz">Data Visualization</li>
+              <li data-i18n="term.dashdev">Dashboard Development</li>
+              <li data-i18n="term.uiux">UI/UX Design</li>
+              <li data-i18n="term.web">Web Design</li>
             </ul>
           </div>
         </div>
@@ -1050,28 +1119,28 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" data-chibi="Skills ✦">
+    <section id="skills" data-chibi="Skill saya ✦">
       <div class="container">
         <div class="section-title">
-          <span>02 — Skills</span>
-          <h2>What I Use</h2>
-          <p>Tools dan kemampuan yang saya gunakan dalam project.</p>
+          <span data-i18n="skills.label">02 — Skill</span>
+          <h2 data-i18n="skills.title">Yang Saya Gunakan</h2>
+          <p data-i18n="skills.text">Tools dan kemampuan yang saya gunakan dalam project.</p>
         </div>
 
         <div class="skills-grid">
           <div class="skill-card">
-            <h3>Data Analytics</h3>
+            <h3 data-i18n="term.analytics">Data Analytics</h3>
             <div class="skill-list">
               <span class="skill">Python</span>
               <span class="skill">SQL</span>
-              <span class="skill">Data Cleaning</span>
-              <span class="skill">Data Analysis</span>
-              <span class="skill">Data Visualization</span>
+              <span class="skill" data-i18n="term.cleaning">Data Cleaning</span>
+              <span class="skill" data-i18n="term.analysis">Data Analysis</span>
+              <span class="skill" data-i18n="term.viz">Data Visualization</span>
             </div>
           </div>
 
           <div class="skill-card">
-            <h3>BI & Visualization</h3>
+            <h3 data-i18n="skills.bi">BI & Visualisasi</h3>
             <div class="skill-list">
               <span class="skill">Tableau</span>
               <span class="skill">Power BI</span>
@@ -1083,16 +1152,16 @@
             <h3>UI/UX & Web</h3>
             <div class="skill-list">
               <span class="skill">Figma</span>
-              <span class="skill">UI Design</span>
-              <span class="skill">Wireframing</span>
-              <span class="skill">Prototyping</span>
+              <span class="skill" data-i18n="term.ui">UI Design</span>
+              <span class="skill" data-i18n="term.wire">Wireframing</span>
+              <span class="skill" data-i18n="term.protot">Prototyping</span>
               <span class="skill">HTML</span>
               <span class="skill">CSS</span>
             </div>
           </div>
 
           <div class="skill-card">
-            <h3>Workflow</h3>
+            <h3 data-i18n="skills.workflow">Workflow</h3>
             <div class="skill-list">
               <span class="skill">Google Colab</span>
               <span class="skill">GitHub</span>
@@ -1104,87 +1173,87 @@
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" data-chibi="Projects ✦">
+    <section id="projects" data-chibi="Karya saya ✦">
       <div class="container">
         <div class="section-title">
-          <span>03 — Karya</span>
-          <h2>Selected Projects</h2>
-          <p>Beberapa project yang pernah saya kerjakan selama kuliah.</p>
+          <span data-i18n="projects.label">03 — Karya</span>
+          <h2 data-i18n="projects.title">Project Pilihan</h2>
+          <p data-i18n="projects.text">Beberapa project yang pernah saya kerjakan selama kuliah.</p>
         </div>
 
         <div class="projects-grid">
           <article class="project-card">
             <div class="project-number">PROJECT 01</div>
-            <h3>Analisis Data</h3>
-            <p>
+            <h3 data-i18n="p1.title">Analisis Data</h3>
+            <p data-i18n="p1.text">
               Project analisis data menggunakan Python untuk melakukan
               eksplorasi dan analisis terhadap dataset.
             </p>
             <div class="project-tech">
               <span>Python</span>
               <span>Google Colab</span>
-              <span>Data Analysis</span>
+              <span data-i18n="term.analysis">Data Analysis</span>
             </div>
-            <a href="https://colab.research.google.com/drive/18oJZq8pJuJMyR7ezYRAopdww5M0loEg7?usp=sharing&pli=1" target="_blank" class="project-link">
-              View Project →
+            <a href="https://colab.research.google.com/drive/18oJZq8pJuJMyR7ezYRAopdww5M0loEg7?usp=sharing&pli=1" target="_blank" class="project-link" data-i18n="link.project">
+              Lihat Project →
             </a>
           </article>
 
           <article class="project-card">
             <div class="project-number">PROJECT 02</div>
-            <h3>Data Cleaning</h3>
-            <p>
+            <h3 data-i18n="term.cleaning">Data Cleaning</h3>
+            <p data-i18n="p2.text">
               Project data cleaning menggunakan Python untuk mempersiapkan
               dataset sebelum digunakan untuk proses analisis.
             </p>
             <div class="project-tech">
               <span>Python</span>
               <span>Jupyter Notebook</span>
-              <span>Data Cleaning</span>
+              <span data-i18n="term.cleaning">Data Cleaning</span>
             </div>
-            <a href="https://github.com/wendylanjaya/portofolio/blob/main/Data_Cleaning.ipynb" target="_blank" class="project-link">
-              View Project →
+            <a href="https://github.com/wendylanjaya/portofolio/blob/main/Data_Cleaning.ipynb" target="_blank" class="project-link" data-i18n="link.project">
+              Lihat Project →
             </a>
           </article>
 
           <article class="project-card">
             <div class="project-number">PROJECT 03</div>
-            <h3>Analytics Dashboard</h3>
-            <p>
+            <h3 data-i18n="p3.title">Dashboard Analitik</h3>
+            <p data-i18n="p3.text">
               Dashboard untuk memvisualisasikan data dan menyajikan
               informasi dalam bentuk visual yang lebih mudah dipahami.
             </p>
             <div class="project-tech">
               <span>Tableau</span>
-              <span>Data Visualization</span>
-              <span>Dashboard</span>
+              <span data-i18n="term.viz">Data Visualization</span>
+              <span data-i18n="term.dash">Dashboard</span>
             </div>
-            <a href="https://public.tableau.com/app/profile/wendy.lanjaya/viz/Datvis_UAS/AnalystViews?publish=yes" target="_blank" class="project-link">
-              View Dashboard →
+            <a href="https://public.tableau.com/app/profile/wendy.lanjaya/viz/Datvis_UAS/AnalystViews?publish=yes" target="_blank" class="project-link" data-i18n="link.dashboard">
+              Lihat Dashboard →
             </a>
           </article>
 
           <article class="project-card">
             <div class="project-number">PROJECT 04</div>
-            <h3>Dashboard — Data Engineering</h3>
-            <p>
+            <h3 data-i18n="p4.title">Dashboard — Data Engineering</h3>
+            <p data-i18n="p4.text">
               Project dashboard menggunakan Power BI untuk menyajikan
               data dalam bentuk visualisasi dan dashboard interaktif.
             </p>
             <div class="project-tech">
               <span>Power BI</span>
-              <span>Dashboard</span>
-              <span>Data Visualization</span>
+              <span data-i18n="term.dash">Dashboard</span>
+              <span data-i18n="term.viz">Data Visualization</span>
             </div>
-            <a href="https://app.powerbi.com/view?r=eyJrIjoiNGI0Yzk1M2YtZWQ5ZS00ZDAxLTliYTQtYTgzNjNiNjM3NDNiIiwidCI6IjM0ODViOTYzLTgyYmEtNGE2Zi04MTBmLWI1Y2MyMjZmZjg5OCIsImMiOjEwfQ%3D%3D&pageName=fcde229a23533ed6b4d3" target="_blank" class="project-link">
-              View Dashboard →
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiNGI0Yzk1M2YtZWQ5ZS00ZDAxLTliYTQtYTgzNjNiNjM3NDNiIiwidCI6IjM0ODViOTYzLTgyYmEtNGE2Zi04MTBmLWI1Y2MyMjZmZjg5OCIsImMiOjEwfQ%3D%3D&pageName=fcde229a23533ed6b4d3" target="_blank" class="project-link" data-i18n="link.dashboard">
+              Lihat Dashboard →
             </a>
           </article>
 
           <article class="project-card">
             <div class="project-number">PROJECT 05</div>
-            <h3>HCI — Interactive Prototype</h3>
-            <p>
+            <h3 data-i18n="p5.title">HCI — Prototype Interaktif</h3>
+            <p data-i18n="p5.text">
               Project Human-Computer Interaction berupa prototype
               aplikasi yang dibuat dengan memperhatikan user interface
               dan user experience.
@@ -1192,10 +1261,10 @@
             <div class="project-tech">
               <span>Figma</span>
               <span>UI/UX</span>
-              <span>Prototype</span>
+              <span data-i18n="term.proto">Prototype</span>
             </div>
-            <a href="https://www.figma.com/proto/wxlmu5H1ECAcEmfdE4o2Ld/AOL-HCI?node-id=1-4&starting-point-node-id=1%3A4&t=DXK6UW3lJ962beOF-1" target="_blank" class="project-link">
-              View Prototype →
+            <a href="https://www.figma.com/proto/wxlmu5H1ECAcEmfdE4o2Ld/AOL-HCI?node-id=1-4&starting-point-node-id=1%3A4&t=DXK6UW3lJ962beOF-1" target="_blank" class="project-link" data-i18n="link.prototype">
+              Lihat Prototype →
             </a>
           </article>
         </div>
@@ -1203,36 +1272,36 @@
     </section>
 
     <!-- CERTIFICATES -->
-    <section id="certificates" data-chibi="Certificate ✦">
+    <section id="certificates" data-chibi="Sertifikat saya ✦">
       <div class="container">
         <div class="section-title">
-          <span>04 — Sertifikat</span>
-          <h2>Certificates</h2>
+          <span data-i18n="certs.label">04 — Sertifikat</span>
+          <h2 data-i18n="certs.title">Sertifikat Saya</h2>
         </div>
 
         <div class="cert-grid">
           <div class="cert-card">
             <div>
-              <h3>Python Certificate</h3>
+              <h3 data-i18n="cert.python">Sertifikat Python</h3>
               <p>HackerRank</p>
             </div>
-            <a href="https://www.hackerrank.com/certificates/iframe/bbcfa1d3115d" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.hackerrank.com/certificates/iframe/bbcfa1d3115d" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
 
           <div class="cert-card">
             <div>
-              <h3>SQL Certificate</h3>
+              <h3 data-i18n="cert.sql">Sertifikat SQL</h3>
               <p>HackerRank</p>
             </div>
-            <a href="https://www.hackerrank.com/certificates/iframe/34ec5e28e8c4" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.hackerrank.com/certificates/iframe/34ec5e28e8c4" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
 
           <div class="cert-card">
             <div>
-              <h3>Java Certificate</h3>
+              <h3 data-i18n="cert.java">Sertifikat Java</h3>
               <p>HackerRank</p>
             </div>
-            <a href="https://www.hackerrank.com/certificates/iframe/543542cc3cb1" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.hackerrank.com/certificates/iframe/543542cc3cb1" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
 
           <div class="cert-card">
@@ -1240,7 +1309,7 @@
               <h3>Python</h3>
               <p>SoloLearn</p>
             </div>
-            <a href="https://www.sololearn.com/certificates/CC-NPBOAKZB" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.sololearn.com/certificates/CC-NPBOAKZB" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
 
           <div class="cert-card">
@@ -1248,7 +1317,7 @@
               <h3>AI-Powered Product & UX</h3>
               <p>SoloLearn</p>
             </div>
-            <a href="https://www.sololearn.com/certificates/CC-T9CTRTU5" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.sololearn.com/certificates/CC-T9CTRTU5" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
 
           <div class="cert-card">
@@ -1256,7 +1325,7 @@
               <h3>C Programming</h3>
               <p>SoloLearn</p>
             </div>
-            <a href="https://www.sololearn.com/certificates/CC-6QJ0UXWB" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.sololearn.com/certificates/CC-6QJ0UXWB" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
 
           <div class="cert-card">
@@ -1264,18 +1333,18 @@
               <h3>Java</h3>
               <p>SoloLearn</p>
             </div>
-            <a href="https://www.sololearn.com/certificates/CC-D3FRJEHO" target="_blank" class="cert-link">View →</a>
+            <a href="https://www.sololearn.com/certificates/CC-D3FRJEHO" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" data-chibi="Let's Connect! ✦">
+    <section id="contact" data-chibi="Hubungi saya ✦">
       <div class="container">
         <div class="contact-box">
-          <h2>Let's Connect</h2>
-          <p>
+          <h2 data-i18n="contact.title">Mari Terhubung</h2>
+          <p data-i18n="contact.text">
             Saya terbuka untuk kesempatan internship, project,
             atau kolaborasi yang berkaitan dengan Data Analytics,
             Data Visualization, UI/UX, dan digital solutions.
@@ -1293,8 +1362,8 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="container">
-      © 2026 Wendy Lanjaya. Built with HTML & CSS.
+    <div class="container" data-i18n="footer">
+      © 2026 Wendy Lanjaya. Dibuat dengan HTML & CSS.
     </div>
   </footer>
 
@@ -1325,6 +1394,7 @@
     const navLinks = document.getElementById("navLinks");
 
     menuToggle.addEventListener("click", function () {
+      closeLangMenu();
       const isOpen = navLinks.classList.toggle("active");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
@@ -1339,17 +1409,23 @@
     // DYNAMIC CHIBI CHAT BUBBLE ON SCROLL
     const chibiBubble = document.getElementById("chibiBubble");
     const sections = document.querySelectorAll("section[data-chibi]");
+    let activeSection = document.getElementById("home");
+
+    function updateChibi() {
+      const newText = activeSection.getAttribute("data-chibi");
+      if (chibiBubble.textContent !== newText) {
+        chibiBubble.textContent = newText;
+        chibiBubble.classList.add("pop");
+        setTimeout(() => chibiBubble.classList.remove("pop"), 220);
+      }
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const newText = entry.target.getAttribute("data-chibi");
-            if (chibiBubble.textContent !== newText) {
-              chibiBubble.textContent = newText;
-              chibiBubble.classList.add("pop");
-              setTimeout(() => chibiBubble.classList.remove("pop"), 220);
-            }
+            activeSection = entry.target;
+            updateChibi();
           }
         });
       },
@@ -1360,6 +1436,203 @@
     );
 
     sections.forEach((section) => observer.observe(section));
+
+    // LANGUAGE SWITCHER
+    // Teks Indonesia diambil langsung dari HTML di atas.
+    // Teks yang tidak ada di daftar "en" / "zh" otomatis memakai teks dari HTML.
+    const translations = {
+      en: {
+        "nav.about": "About",
+        "nav.skills": "Skills",
+        "nav.projects": "Projects",
+        "nav.certs": "Certificates",
+        "nav.contact": "Contact",
+
+        "hero.text": "I'm a Computer Science student interested in <strong>Data Analytics & Data Visualization</strong>. I also have experience in UI/UX and web design, creating digital solutions that are easier to use.",
+        "hero.projects": "View Projects →",
+        "hero.cv": "View CV",
+        "hero.contact": "Contact Me",
+
+        "about.label": "01 — Profile",
+        "about.title": "About Me",
+        "about.p1": "I'm a Computer Science student at BINUS University with a main interest in <strong>Data Analytics</strong>.",
+        "about.p2": "I have worked on projects involving data cleaning, data analysis, and data visualization using Python, SQL, Tableau, and Power BI.",
+        "about.p3": "Beyond data, I'm also interested in UI/UX and web design. I use Figma and HTML/CSS to create interfaces and prototypes that are simple and easy to use.",
+        "about.focus": "What I Focus On",
+
+        "skills.label": "02 — Skills",
+        "skills.title": "What I Use",
+        "skills.text": "The tools and skills I use in my projects.",
+        "skills.bi": "BI & Visualization",
+
+        "projects.label": "03 — Projects",
+        "projects.title": "Selected Projects",
+        "projects.text": "Some of the projects I've worked on during university.",
+        "p1.title": "Data Analysis",
+        "p1.text": "A data analysis project using Python to explore and analyze a dataset.",
+        "p2.text": "A data cleaning project using Python to prepare a dataset for analysis.",
+        "p3.title": "Analytics Dashboard",
+        "p3.text": "A dashboard that visualizes data and presents information in a form that is easier to understand.",
+        "p4.text": "A Power BI project that presents data through visualizations and an interactive dashboard.",
+        "p5.title": "HCI — Interactive Prototype",
+        "p5.text": "A Human-Computer Interaction project: an app prototype designed with user interface and user experience in mind.",
+        "link.project": "View Project →",
+        "link.dashboard": "View Dashboard →",
+        "link.prototype": "View Prototype →",
+
+        "certs.label": "04 — Certificates",
+        "certs.title": "My Certificates",
+        "cert.python": "Python Certificate",
+        "cert.sql": "SQL Certificate",
+        "cert.java": "Java Certificate",
+        "link.view": "View →",
+
+        "contact.title": "Let's Connect",
+        "contact.text": "I'm open to internships, projects, and collaborations related to Data Analytics, Data Visualization, UI/UX, and digital solutions.",
+        "footer": "© 2026 Wendy Lanjaya. Built with HTML & CSS.",
+
+        "chibi.home": "Hi, I'm Wendy Lanjaya! ✦",
+        "chibi.about": "About me ✦",
+        "chibi.skills": "My skills ✦",
+        "chibi.projects": "My projects ✦",
+        "chibi.certificates": "My certificates ✦",
+        "chibi.contact": "Contact me ✦"
+      },
+
+      zh: {
+        "nav.about": "关于",
+        "nav.skills": "技能",
+        "nav.projects": "作品",
+        "nav.certs": "证书",
+        "nav.cv": "简历",
+        "nav.contact": "联系",
+
+        "hero.eyebrow": "计算机科学 • BINUS University",
+        "hero.text": "我是一名计算机科学专业的学生，对<strong>数据分析与数据可视化</strong>很感兴趣。我也有 UI/UX 和网页设计经验，致力于打造更易用的数字化解决方案。",
+        "hero.projects": "查看项目 →",
+        "hero.cv": "查看简历",
+        "hero.contact": "联系我",
+
+        "about.label": "01 — 简介",
+        "about.title": "关于我",
+        "about.p1": "我是 BINUS University 计算机科学专业的学生，主要兴趣方向是<strong>数据分析</strong>。",
+        "about.p2": "我做过数据清洗、数据分析和数据可视化相关的项目，使用的工具包括 Python、SQL、Tableau 和 Power BI。",
+        "about.p3": "除了数据，我对 UI/UX 和网页设计也很感兴趣。我使用 Figma 和 HTML/CSS 制作简洁易用的界面和原型。",
+        "about.focus": "我的专注方向",
+
+        "skills.label": "02 — 技能",
+        "skills.title": "我使用的工具",
+        "skills.text": "我在项目中使用的工具和技能。",
+        "skills.bi": "商业智能与可视化",
+        "skills.workflow": "工作流程",
+
+        "term.analytics": "数据分析",
+        "term.analysis": "数据分析",
+        "term.cleaning": "数据清洗",
+        "term.prep": "数据清洗与准备",
+        "term.viz": "数据可视化",
+        "term.dashdev": "仪表板开发",
+        "term.dash": "仪表板",
+        "term.uiux": "UI/UX 设计",
+        "term.ui": "UI 设计",
+        "term.web": "网页设计",
+        "term.wire": "线框图",
+        "term.protot": "原型设计",
+        "term.proto": "原型",
+
+        "projects.label": "03 — 作品",
+        "projects.title": "精选项目",
+        "projects.text": "我在大学期间完成的部分项目。",
+        "p1.title": "数据分析",
+        "p1.text": "使用 Python 对数据集进行探索和分析的项目。",
+        "p2.text": "使用 Python 清洗数据集，为后续分析做准备的项目。",
+        "p3.title": "数据分析仪表板",
+        "p3.text": "将数据可视化，以更易理解的方式呈现信息的仪表板。",
+        "p4.title": "仪表板 — 数据工程",
+        "p4.text": "使用 Power BI 制作的项目，通过可视化图表和交互式仪表板呈现数据。",
+        "p5.title": "HCI — 交互式原型",
+        "p5.text": "人机交互项目：一个注重用户界面和用户体验的应用原型。",
+        "link.project": "查看项目 →",
+        "link.dashboard": "查看仪表板 →",
+        "link.prototype": "查看原型 →",
+
+        "certs.label": "04 — 证书",
+        "certs.title": "我的证书",
+        "cert.python": "Python 证书",
+        "cert.sql": "SQL 证书",
+        "cert.java": "Java 证书",
+        "link.view": "查看 →",
+
+        "contact.title": "保持联系",
+        "contact.text": "欢迎与我联系，洽谈数据分析、数据可视化、UI/UX 和数字化解决方案相关的实习、项目或合作机会。",
+        "footer": "© 2026 Wendy Lanjaya. 使用 HTML 和 CSS 制作。",
+
+        "chibi.home": "嗨，我是 Wendy Lanjaya！✦",
+        "chibi.about": "关于我 ✦",
+        "chibi.skills": "我的技能 ✦",
+        "chibi.projects": "我的作品 ✦",
+        "chibi.certificates": "我的证书 ✦",
+        "chibi.contact": "联系我 ✦"
+      }
+    };
+
+    const langSwitch = document.getElementById("langSwitch");
+    const langToggle = document.getElementById("langToggle");
+    const langMenu = document.getElementById("langMenu");
+    const translatable = document.querySelectorAll("[data-i18n]");
+
+    // Simpan teks asli (Indonesia)
+    translatable.forEach((el) => (el.originalText = el.innerHTML));
+    sections.forEach((section) => (section.originalChibi = section.getAttribute("data-chibi")));
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || {};
+
+      translatable.forEach((el) => {
+        el.innerHTML = dict[el.dataset.i18n] || el.originalText;
+      });
+
+      sections.forEach((section) => {
+        section.setAttribute("data-chibi", dict["chibi." + section.id] || section.originalChibi);
+      });
+      updateChibi();
+
+      langMenu.querySelectorAll("button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      localStorage.setItem("lang", lang);
+    }
+
+    function closeLangMenu() {
+      langMenu.classList.remove("active");
+      langToggle.setAttribute("aria-expanded", "false");
+    }
+
+    langToggle.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      const isOpen = langMenu.classList.toggle("active");
+      langToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    langMenu.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setLanguage(btn.dataset.lang);
+        closeLangMenu();
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!langSwitch.contains(event.target)) closeLangMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLangMenu();
+    });
+
+    setLanguage(localStorage.getItem("lang") || "id");
   </script>
 </body>
 </html>
