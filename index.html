@@ -229,17 +229,31 @@
       overflow-x: clip;
     }
 
-    /* SAKURA KANAN ATAS: UKURAN TETAP DI DESKTOP & DI BELAKANG FOTO */
+    /* SAKURA KANAN ATAS: DI ATAS FOTO, TAPI TIDAK NUTUPIN WAJAH */
     .sakura-top-right {
       position: absolute;
-      top: -70px;
-      right: -130px;
-      width: 360px;
-      z-index: 1;
+      top: -65px;
+      right: -80px;
+      width: 340px;
+      z-index: 4;
       pointer-events: none;
       transform: scaleX(-1) rotate(-20deg);
       transform-origin: center center;
       filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.16));
+    }
+
+    /* SAKURA KIRI BAWAH */
+    .sakura-bottom-left {
+      position: absolute;
+      bottom: -55px;
+      left: -85px;
+      width: 280px;
+      z-index: 1;
+      pointer-events: none;
+      transform: rotate(15deg);
+      transform-origin: center center;
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.14));
     }
 
     .hero-grid {
@@ -700,9 +714,15 @@
       }
 
       .sakura-top-right {
-        width: 300px;
-        top: -65px;
-        right: -105px;
+        width: 280px;
+        top: -58px;
+        right: -70px;
+      }
+
+      .sakura-bottom-left {
+        width: 230px;
+        bottom: -45px;
+        left: -75px;
       }
 
       .hero-grid {
@@ -769,9 +789,15 @@
       }
 
       .sakura-top-right {
-        width: 240px;
-        top: -50px;
-        right: -85px;
+        width: 220px;
+        top: -45px;
+        right: -55px;
+      }
+
+      .sakura-bottom-left {
+        width: 190px;
+        bottom: -35px;
+        left: -65px;
       }
 
       .hero-grid {
@@ -812,9 +838,15 @@
       }
 
       .sakura-top-right {
-        width: 200px;
-        top: -42px;
-        right: -75px;
+        width: 185px;
+        top: -38px;
+        right: -50px;
+      }
+
+      .sakura-bottom-left {
+        width: 155px;
+        bottom: -30px;
+        left: -55px;
       }
 
       .eyebrow {
@@ -915,6 +947,7 @@
   <main>
     <section class="hero" id="home">
       <img src="IMG_2486.png" alt="" class="sakura-top-right" aria-hidden="true">
+      <img src="IMG_2486.png" alt="" class="sakura-bottom-left" aria-hidden="true">
 
       <div class="container">
         <div class="hero-grid">
