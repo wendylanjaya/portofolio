@@ -647,6 +647,53 @@
       z-index: 2;
     }
 
+    /* Chibi Laptop */
+    .photo-chibi {
+      position: absolute;
+      right: -44px;
+      bottom: -36px;
+      width: 164px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .photo-chibi img {
+      width: 100%;
+      filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.25));
+    }
+
+    .photo-chibi-bubble {
+      position: relative;
+      margin-bottom: 8px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-family: "Quicksand", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-chibi-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      background: var(--bg);
+      border-right: 1.5px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      transform: rotate(45deg);
+    }
+
     /* Judul Section */
     section {
       padding: 88px 0;
@@ -1040,6 +1087,17 @@
         height: 330px;
       }
 
+      .photo-chibi {
+        right: -18px;
+        bottom: -26px;
+        width: 116px;
+      }
+
+      .photo-chibi-bubble {
+        font-size: 0.68rem;
+        padding: 4px 9px;
+      }
+
       .about-grid,
       .skills-grid,
       .projects-grid,
@@ -1289,6 +1347,10 @@
 
           <div class="hero-image">
             <img src="https://wsrv.nl/?url=wendylanjaya.github.io/portofolio/IMG_3379.JPG&w=800&output=webp&q=82" onerror="this.onerror=null;this.src='IMG_3379.JPG'" alt="Wendy Lanjaya" class="main-photo">
+            <div class="photo-chibi" aria-hidden="true">
+              <div class="photo-chibi-bubble">Data & UI/UX ✦</div>
+              <img src="https://wsrv.nl/?url=wendylanjaya.github.io/portofolio/IMG_2480.png&w=400&output=webp&q=85" onerror="this.onerror=null;this.src='IMG_2480.png'" alt="">
+            </div>
           </div>
         </div>
       </div>
@@ -1353,6 +1415,8 @@
             <div class="skill-list">
               <span class="skill">Python</span>
               <span class="skill">SQL</span>
+              <span class="skill">R</span>
+              <span class="skill">RapidMiner</span>
               <span class="skill" data-i18n="term.cleaning">Data Cleaning</span>
               <span class="skill" data-i18n="term.analysis">Data Analysis</span>
               <span class="skill" data-i18n="term.viz">Data Visualization</span>
@@ -1365,6 +1429,7 @@
               <span class="skill">Tableau</span>
               <span class="skill">Power BI</span>
               <span class="skill">Pentaho</span>
+              <span class="skill">QGIS</span>
             </div>
           </div>
 
@@ -1377,6 +1442,7 @@
               <span class="skill" data-i18n="term.protot">Prototyping</span>
               <span class="skill">HTML</span>
               <span class="skill">CSS</span>
+              <span class="skill">Laravel</span>
             </div>
           </div>
 
@@ -1493,6 +1559,43 @@
             </div>
             <a href="https://www.figma.com/proto/wxlmu5H1ECAcEmfdE4o2Ld/AOL-HCI?node-id=1-4&starting-point-node-id=1%3A4&t=DXK6UW3lJ962beOF-1" target="_blank" class="project-link" data-i18n="link.prototype">
               Lihat Prototype →
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">PROJECT 06 • <span data-i18n="tag.group">Kelompok</span></div>
+            <h3 data-i18n="p6.title">Akses Transportasi Publik di Jakarta</h3>
+            <p data-i18n="p6.text">
+              Menghitung berapa banyak warga di 42 kecamatan Jakarta yang
+              bisa jalan kaki ke halte atau stasiun. Kalau diukur garis
+              lurus, 76% warga terjangkau. Kalau lewat jalan sebenarnya,
+              turun jadi 54%.
+            </p>
+            <div class="project-tech">
+              <span>QGIS</span>
+              <span data-i18n="term.spatial">Analisis Spasial</span>
+              <span data-i18n="term.dash">Dashboard</span>
+            </div>
+            <a href="https://jakarta-accessibility-dashboard.vercel.app/" target="_blank" class="project-link" data-i18n="link.dashboard">
+              Lihat Dashboard →
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">PROJECT 07 • <span data-i18n="tag.group">Kelompok</span></div>
+            <h3 data-i18n="p7.title">EcoCycle — Website Donasi & Upcycle Baju</h3>
+            <p data-i18n="p7.text">
+              Website untuk memberi baju bekas kesempatan kedua. Pengguna
+              mengunggah foto baju, lalu baju yang masih layak bisa
+              didonasikan dan yang rusak bisa di-upcycle oleh pengrajin
+              lokal.
+            </p>
+            <div class="project-tech">
+              <span>Laravel</span>
+              <span data-i18n="term.webdev">Web Development</span>
+            </div>
+            <a href="https://ecocycle-web-six.vercel.app/" target="_blank" class="project-link" data-i18n="link.website">
+              Lihat Website →
             </a>
           </article>
         </div>
@@ -1705,9 +1808,15 @@
         "p4.text": "A two-page interactive dashboard: a national overview, plus external factors such as rainfall, temperature, and Google search trends across 5 provinces.",
         "p5.title": "ShipDecKK — Ship Sales Website",
         "p5.text": "A ship sales website prototype for a Human-Computer Interaction course. It has 13 screens, from the welcome page, sign-up, and login to the ship gallery, services, and subscription form.",
+        "p6.title": "Public Transport Access in Jakarta",
+        "p6.text": "Measures how many residents across 42 Jakarta districts can walk to a bus stop or train station. By straight-line distance, 76% are covered. Along actual roads, it drops to 54%.",
+        "p7.title": "EcoCycle — Clothing Donation & Upcycling Website",
+        "p7.text": "A website that gives used clothes a second life. Users upload a photo of their clothes, then wearable items can be donated and damaged ones can be upcycled by local craftsmen.",
+        "term.spatial": "Spatial Analysis",
         "link.project": "View Project →",
         "link.dashboard": "View Dashboard →",
         "link.prototype": "View Prototype →",
+        "link.website": "View Website →",
 
         "certs.label": "04 — Certificates",
         "certs.title": "My Certificates",
@@ -1771,6 +1880,8 @@
         "term.protot": "原型设计",
         "term.proto": "原型",
         "term.ml": "机器学习",
+        "term.spatial": "空间分析",
+        "term.webdev": "网站开发",
 
         "projects.label": "03 — 作品",
         "projects.title": "精选项目",
@@ -1787,9 +1898,14 @@
         "p4.text": "两页交互式仪表板：全国概览，以及 5 个省份的降雨量、气温和谷歌搜索趋势等外部因素。",
         "p5.title": "ShipDecKK — 船舶销售网站",
         "p5.text": "为人机交互课程设计的船舶销售网站原型，共 13 个界面，包括欢迎页、注册与登录、船舶图库、服务和订阅表单。",
+        "p6.title": "雅加达公共交通可达性分析",
+        "p6.text": "计算雅加达 42 个区中有多少居民可以步行到达公交站或轨道交通车站。按直线距离计算，覆盖 76% 的居民；按实际道路计算，则降至 54%。",
+        "p7.title": "EcoCycle — 旧衣捐赠与改造网站",
+        "p7.text": "让旧衣物重获新生的网站。用户上传衣物照片后，可穿的衣物可以捐赠，破损的衣物可以交由当地工匠改造。",
         "link.project": "查看项目 →",
         "link.dashboard": "查看仪表板 →",
         "link.prototype": "查看原型 →",
+        "link.website": "查看网站 →",
 
         "certs.label": "04 — 证书",
         "certs.title": "我的证书",
