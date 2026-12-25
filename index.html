@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -67,7 +67,7 @@
     }
 
     h1, h2, h3 {
-      font-family: "Space Grotesk", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-family: "Quicksand", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     }
 
     a {
@@ -87,7 +87,146 @@
       z-index: 2;
     }
 
-    /* FALLING LAVENDER PETALS */
+    /* halaman pembuka, konsepnya kayak buka undangan */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .intro[hidden] {
+      display: none;
+    }
+
+    .intro-panel {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .intro-left {
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .intro.open {
+      pointer-events: none;
+    }
+
+    .intro.open .intro-left {
+      transform: translateX(-51%);
+    }
+
+    /* dipotongnya pas kebuka aja, kalau dari awal suka ada garis tipis di tengah */
+    .intro.open .intro-right {
+      clip-path: inset(0 0 0 50%);
+      transform: translateX(51%);
+    }
+
+    .intro-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.7s ease, transform 1s ease;
+    }
+
+    .intro.ready .intro-art {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .intro-oval {
+      display: block;
+      height: min(76vh, 580px);
+      max-width: 88vw;
+    }
+
+    .intro-oval .fill {
+      fill: var(--accent-light);
+    }
+
+    .intro-oval .line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.6s ease 0.2s;
+    }
+
+    .intro.ready .intro-oval .line {
+      stroke-dashoffset: 0;
+    }
+
+    .intro-oval text {
+      fill: var(--accent);
+      font-family: "Quicksand", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .intro-name {
+      position: absolute;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.9rem, 15vw, 9.5rem);
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .intro-name span {
+      color: var(--accent);
+    }
+
+    .intro-star {
+      position: absolute;
+      bottom: 17%;
+      color: var(--accent);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .intro-flower {
+      position: absolute;
+      width: clamp(210px, 32vw, 440px);
+      max-width: none;
+      filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.16));
+    }
+
+    .intro-flower.top {
+      top: -50px;
+      right: -70px;
+      transform: scaleX(-1) rotate(-20deg);
+    }
+
+    .intro-flower.bottom {
+      bottom: -50px;
+      left: -70px;
+      transform: rotate(15deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-panel {
+        transition: opacity 0.4s ease;
+      }
+
+      .intro.open .intro-panel {
+        transform: none;
+        opacity: 0;
+      }
+    }
+
+    /* kelopak bunga yang jatuh pelan-pelan */
     .sakura-layer {
       position: fixed;
       inset: 0;
@@ -138,7 +277,7 @@
       }
     }
 
-    /* FLOATING PEEKING CHIBI GUIDE (MENGIKUTI SCROLL) */
+    /* chibi yang ngintip di pojok, ikut terus waktu di-scroll */
     .chibi-guide {
       --chibi: 153px;
       position: fixed;
@@ -160,7 +299,7 @@
       border: 1.5px solid var(--accent);
       border-radius: 14px;
       padding: 6px 12px;
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Quicksand", sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
       box-shadow: var(--shadow);
@@ -186,7 +325,7 @@
       transform: rotate(45deg);
     }
 
-    /* clip-path memotong tembok yang ada di dalam gambar chibi-peek.png */
+    /* gambar aslinya ada temboknya, jadi aku potong di sini */
     .chibi-guide img {
       width: var(--chibi);
       max-width: none;
@@ -198,7 +337,12 @@
       animation: chibi-muncul 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
     }
 
-    /* Chibi muncul dari balik pinggir layar */
+    /* tunggu undangannya kebuka dulu, baru chibinya keluar */
+    .intro-playing .chibi-guide img {
+      animation-play-state: paused;
+    }
+
+    /* geser masuk dari pinggir kiri layar */
     @keyframes chibi-muncul {
       from {
         transform: translateX(-70%);
@@ -214,7 +358,7 @@
       }
     }
 
-    /* NAVBAR */
+    /* menu atas */
     header {
       position: sticky;
       top: 0;
@@ -238,7 +382,7 @@
     }
 
     .logo {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Quicksand", sans-serif;
       font-weight: 700;
       font-size: 1.2rem;
       letter-spacing: 0.02em;
@@ -295,7 +439,7 @@
       display: none;
     }
 
-    /* LANGUAGE SWITCHER */
+    /* tombol ganti bahasa */
     .lang-switch {
       position: relative;
     }
@@ -351,7 +495,7 @@
       content: "✓";
     }
 
-    /* HERO */
+    /* bagian paling atas: nama, intro singkat, foto */
     .hero {
       min-height: 86vh;
       display: flex;
@@ -483,7 +627,7 @@
       transform: translateY(-2px);
     }
 
-    /* HERO RIGHT: PHOTO */
+    /* foto aku di sebelah kanan */
     .hero-image {
       min-width: 0;
       width: 100%;
@@ -504,7 +648,7 @@
       z-index: 2;
     }
 
-    /* SECTIONS */
+    /* jarak & judul, dipakai di semua bagian */
     section {
       padding: 88px 0;
     }
@@ -531,7 +675,7 @@
       margin-top: 8px;
     }
 
-    /* ABOUT */
+    /* tentang aku */
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -586,7 +730,7 @@
       border-bottom: none;
     }
 
-    /* SKILLS */
+    /* kartu skill */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -627,7 +771,7 @@
       font-weight: 500;
     }
 
-    /* PROJECTS */
+    /* kartu project */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -697,7 +841,7 @@
       text-decoration: underline;
     }
 
-    /* CERTIFICATES */
+    /* daftar sertifikat */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -738,7 +882,7 @@
       white-space: nowrap;
     }
 
-    /* CONTACT */
+    /* kotak kontak */
     .contact-box {
       background: var(--card);
       backdrop-filter: blur(8px);
@@ -781,7 +925,7 @@
       color: #ffffff;
     }
 
-    /* FOOTER */
+    /* bagian paling bawah */
     footer {
       padding: 30px 0;
       border-top: 1px solid var(--border);
@@ -792,7 +936,7 @@
       z-index: 2;
     }
 
-    /* RESPONSIVE: TABLET & LAPTOP KECIL (<= 960px) */
+    /* tablet sama laptop kecil */
     @media (max-width: 960px) {
       .hero {
         min-height: auto;
@@ -833,7 +977,7 @@
       }
     }
 
-    /* RESPONSIVE: HP (<= 768px) */
+    /* mulai dari sini tampilan HP, semuanya jadi satu kolom */
     @media (max-width: 768px) {
       .menu-btn {
         display: inline-flex;
@@ -917,7 +1061,27 @@
       }
     }
 
-    /* RESPONSIVE: HP KECIL (<= 480px) */
+    /* kalau layarnya pendek, bubble pindah ke samping biar gak nutupin tombol */
+    @media (min-width: 769px) and (max-height: 760px) {
+      .chibi-guide {
+        flex-direction: row-reverse;
+      }
+
+      .chibi-guide-bubble {
+        margin: 36px 0 0 -16px;
+      }
+
+      .chibi-guide-bubble::after {
+        top: 50%;
+        bottom: auto;
+        left: -6px;
+        margin-top: -5px;
+        border-right: none;
+        border-left: 1.5px solid var(--accent);
+      }
+    }
+
+    /* HP yang layarnya kecil */
     @media (max-width: 480px) {
       .container {
         width: 92%;
@@ -987,7 +1151,66 @@
 
 <body>
 
-  <!-- FALLING LAVENDER PETALS -->
+  <!-- undangan pembuka sebelum masuk ke website -->
+  <div class="intro" id="intro" aria-hidden="true" hidden>
+    <div class="intro-panel">
+      <img src="IMG_2486.png" alt="" class="intro-flower top">
+      <img src="IMG_2486.png" alt="" class="intro-flower bottom">
+      <div class="intro-art">
+        <svg class="intro-oval" viewBox="0 0 400 520">
+          <ellipse class="fill" cx="200" cy="260" rx="180" ry="245"/>
+          <ellipse class="line" cx="200" cy="260" rx="192" ry="257" pathLength="1"/>
+          <path id="introCurve" d="M50 260A150 212 0 0 1 350 260" fill="none"/>
+          <text text-anchor="middle"><textPath href="#introCurve" startOffset="50%" data-i18n="intro.text">Welcome to my portfolio</textPath></text>
+        </svg>
+        <div class="intro-name">Wendy <span>Lanjaya</span></div>
+        <div class="intro-star">✦</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const INTRO_DURATION = 2600; // 2600 = 2,6 detik, ganti aja kalau kelamaan
+
+      const root = document.documentElement;
+      const theme = localStorage.getItem("theme");
+      if (theme) root.setAttribute("data-theme", theme);
+
+      // panelnya dibikin dua, buat sisi kiri sama kanan
+      const intro = document.getElementById("intro");
+      const left = intro.querySelector(".intro-panel");
+      const right = left.cloneNode(true);
+      left.classList.add("intro-left");
+      right.classList.add("intro-right");
+      intro.appendChild(right);
+      intro.hidden = false;
+      root.classList.add("intro-playing");
+
+      let opened = false;
+      function openIntro() {
+        if (opened) return;
+        opened = true;
+        intro.classList.add("open");
+        root.classList.remove("intro-playing");
+        setTimeout(() => intro.remove(), 1300);
+      }
+
+      // tunggu fontnya kebaca dulu, tapi jangan lebih dari 0,8 detik
+      const wait = new Promise((resolve) => setTimeout(resolve, 800));
+      const font = document.fonts.load('1em "Great Vibes"').catch(() => {});
+      Promise.race([font, wait]).then(() => {
+        intro.classList.add("ready");
+        setTimeout(openIntro, INTRO_DURATION);
+      });
+
+      // yang gak sabar bisa klik atau scroll buat langsung masuk
+      ["click", "wheel", "touchmove", "keydown"].forEach((name) => {
+        window.addEventListener(name, openIntro, { once: true, passive: true });
+      });
+    })();
+  </script>
+
+  <!-- kelopak bunga jatuh -->
   <div class="sakura-layer" aria-hidden="true">
     <span class="petal"></span>
     <span class="petal"></span>
@@ -998,13 +1221,13 @@
     <span class="petal"></span>
   </div>
 
-  <!-- FLOATING PEEKING CHIBI GUIDE -->
+  <!-- chibi di pojok kiri bawah -->
   <div class="chibi-guide" aria-hidden="true">
     <div class="chibi-guide-bubble" id="chibiBubble">Hi, saya Wendy Lanjaya! ✦</div>
     <img src="chibi-peek.png" alt="Wendy Chibi Guide">
   </div>
 
-  <!-- NAVBAR -->
+  <!-- menu atas -->
   <header>
     <div class="container">
       <nav>
@@ -1038,7 +1261,7 @@
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- perkenalan singkat -->
   <main>
     <section class="hero" id="home" data-chibi="Hi, saya Wendy Lanjaya! ✦">
       <img src="IMG_2486.png" alt="" class="sakura-top-right" aria-hidden="true">
@@ -1074,7 +1297,7 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- tentang aku -->
     <section id="about" data-chibi="Tentang saya ✦">
       <div class="container">
         <div class="about-grid">
@@ -1118,7 +1341,7 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- skill & tools yang biasa aku pakai -->
     <section id="skills" data-chibi="Skill saya ✦">
       <div class="container">
         <div class="section-title">
@@ -1172,7 +1395,7 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- project selama kuliah -->
     <section id="projects" data-chibi="Karya saya ✦">
       <div class="container">
         <div class="section-title">
@@ -1271,7 +1494,7 @@
       </div>
     </section>
 
-    <!-- CERTIFICATES -->
+    <!-- sertifikat -->
     <section id="certificates" data-chibi="Sertifikat saya ✦">
       <div class="container">
         <div class="section-title">
@@ -1339,7 +1562,7 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- kontak -->
     <section id="contact" data-chibi="Hubungi saya ✦">
       <div class="container">
         <div class="contact-box">
@@ -1360,16 +1583,15 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- penutup -->
   <footer>
     <div class="container" data-i18n="footer">
       © 2026 Wendy Lanjaya. Dibuat dengan HTML & CSS.
     </div>
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script>
-    // THEME TOGGLE
+    // ganti mode terang / gelap, pilihannya disimpan di browser
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("theme");
 
@@ -1389,7 +1611,7 @@
       }
     });
 
-    // MOBILE MENU
+    // buka tutup menu di HP
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
@@ -1406,7 +1628,7 @@
       });
     });
 
-    // DYNAMIC CHIBI CHAT BUBBLE ON SCROLL
+    // omongan chibi ganti sesuai bagian yang lagi dilihat
     const chibiBubble = document.getElementById("chibiBubble");
     const sections = document.querySelectorAll("section[data-chibi]");
     let activeSection = document.getElementById("home");
@@ -1437,9 +1659,9 @@
 
     sections.forEach((section) => observer.observe(section));
 
-    // LANGUAGE SWITCHER
-    // Teks Indonesia diambil langsung dari HTML di atas.
-    // Teks yang tidak ada di daftar "en" / "zh" otomatis memakai teks dari HTML.
+    // terjemahan inggris & mandarin
+    // yang bahasa indonesia langsung dari HTML di atas, jadi kalau mau ganti ya di sana
+    // kalau ada yang belum diterjemahin, yang muncul teks indonesianya
     const translations = {
       en: {
         "nav.about": "About",
@@ -1500,6 +1722,8 @@
       },
 
       zh: {
+        "intro.text": "欢迎来到我的作品集",
+
         "nav.about": "关于",
         "nav.skills": "技能",
         "nav.projects": "作品",
@@ -1581,7 +1805,7 @@
     const langMenu = document.getElementById("langMenu");
     const translatable = document.querySelectorAll("[data-i18n]");
 
-    // Simpan teks asli (Indonesia)
+    // simpan dulu teks indonesianya, biar bisa balik lagi
     translatable.forEach((el) => (el.originalText = el.innerHTML));
     sections.forEach((section) => (section.originalChibi = section.getAttribute("data-chibi")));
 
