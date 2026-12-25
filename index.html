@@ -140,9 +140,10 @@
 
     /* FLOATING PEEKING CHIBI GUIDE (MENGIKUTI SCROLL) */
     .chibi-guide {
+      --chibi: 153px;
       position: fixed;
-      left: -8px;
-      bottom: 24px;
+      left: 0;
+      bottom: 0;
       z-index: 900;
       display: flex;
       flex-direction: column;
@@ -152,8 +153,8 @@
     }
 
     .chibi-guide-bubble {
-      margin-left: 18px;
-      margin-bottom: -6px;
+      margin-left: 12px;
+      margin-bottom: -1px;
       background: var(--bg);
       color: var(--text);
       border: 1.5px solid var(--accent);
@@ -185,10 +186,32 @@
       transform: rotate(45deg);
     }
 
+    /* clip-path memotong tembok yang ada di dalam gambar chibi-peek.png */
     .chibi-guide img {
-      width: 108px;
+      width: var(--chibi);
+      max-width: none;
       height: auto;
+      margin-left: calc(var(--chibi) * -0.246);
+      margin-bottom: calc(var(--chibi) * -0.0391);
+      clip-path: polygon(24% 17%, 26.6% 14.6%, 26.6% 0, 100% 0, 100% 96.1%, 24% 96.1%);
       filter: drop-shadow(0 6px 14px rgba(139, 111, 203, 0.25));
+      animation: chibi-muncul 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+    }
+
+    /* Chibi muncul dari balik pinggir layar */
+    @keyframes chibi-muncul {
+      from {
+        transform: translateX(-70%);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chibi-guide img {
+        animation: none;
+      }
     }
 
     /* NAVBAR */
@@ -749,8 +772,8 @@
         gap: 32px;
       }
 
-      .chibi-guide img {
-        width: 90px;
+      .chibi-guide {
+        --chibi: 132px;
       }
     }
 
@@ -829,11 +852,7 @@
       }
 
       .chibi-guide {
-        bottom: 14px;
-      }
-
-      .chibi-guide img {
-        width: 76px;
+        --chibi: 111px;
       }
 
       .chibi-guide-bubble {
