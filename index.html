@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* Warna */
     :root {
       --bg: #fdfbff;
       --bg-gradient: radial-gradient(circle at 85% 15%, rgba(216, 198, 248, 0.35), transparent 45%),
@@ -87,7 +88,7 @@
       z-index: 2;
     }
 
-    /* halaman pembuka, konsepnya kayak buka undangan */
+    /* Halaman Undangan */
     .intro {
       position: fixed;
       inset: 0;
@@ -123,7 +124,6 @@
       transform: translateX(-51%);
     }
 
-    /* dipotongnya pas kebuka aja, kalau dari awal suka ada garis tipis di tengah */
     .intro.open .intro-right {
       clip-path: inset(0 0 0 50%);
       transform: translateX(51%);
@@ -226,7 +226,7 @@
       }
     }
 
-    /* kelopak bunga yang jatuh pelan-pelan */
+    /* Kelopak Bunga */
     .sakura-layer {
       position: fixed;
       inset: 0;
@@ -277,7 +277,7 @@
       }
     }
 
-    /* chibi yang ngintip di pojok, ikut terus waktu di-scroll */
+    /* Chibi */
     .chibi-guide {
       --chibi: 153px;
       position: fixed;
@@ -325,7 +325,7 @@
       transform: rotate(45deg);
     }
 
-    /* gambar aslinya ada temboknya, jadi aku potong di sini */
+    /* Gambar Chibi */
     .chibi-guide img {
       width: var(--chibi);
       max-width: none;
@@ -337,12 +337,11 @@
       animation: chibi-muncul 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
     }
 
-    /* tunggu undangannya kebuka dulu, baru chibinya keluar */
     .intro-playing .chibi-guide img {
       animation-play-state: paused;
     }
 
-    /* geser masuk dari pinggir kiri layar */
+    /* Animasi Chibi */
     @keyframes chibi-muncul {
       from {
         transform: translateX(-70%);
@@ -358,7 +357,7 @@
       }
     }
 
-    /* menu atas */
+    /* Navbar */
     header {
       position: sticky;
       top: 0;
@@ -439,7 +438,7 @@
       display: none;
     }
 
-    /* tombol ganti bahasa */
+    /* Tombol Bahasa */
     .lang-switch {
       position: relative;
     }
@@ -495,7 +494,7 @@
       content: "✓";
     }
 
-    /* bagian paling atas: nama, intro singkat, foto */
+    /* Home */
     .hero {
       min-height: 86vh;
       display: flex;
@@ -627,7 +626,7 @@
       transform: translateY(-2px);
     }
 
-    /* foto aku di sebelah kanan */
+    /* Foto */
     .hero-image {
       min-width: 0;
       width: 100%;
@@ -648,7 +647,7 @@
       z-index: 2;
     }
 
-    /* jarak & judul, dipakai di semua bagian */
+    /* Judul Section */
     section {
       padding: 88px 0;
     }
@@ -675,7 +674,7 @@
       margin-top: 8px;
     }
 
-    /* tentang aku */
+    /* Tentang */
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -730,7 +729,7 @@
       border-bottom: none;
     }
 
-    /* kartu skill */
+    /* Skill */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -771,7 +770,7 @@
       font-weight: 500;
     }
 
-    /* kartu project */
+    /* Project */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -841,7 +840,7 @@
       text-decoration: underline;
     }
 
-    /* daftar sertifikat */
+    /* Sertifikat */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -882,7 +881,7 @@
       white-space: nowrap;
     }
 
-    /* kotak kontak */
+    /* Kontak */
     .contact-box {
       background: var(--card);
       backdrop-filter: blur(8px);
@@ -925,7 +924,7 @@
       color: #ffffff;
     }
 
-    /* bagian paling bawah */
+    /* Footer */
     footer {
       padding: 30px 0;
       border-top: 1px solid var(--border);
@@ -936,7 +935,7 @@
       z-index: 2;
     }
 
-    /* tablet sama laptop kecil */
+    /* Tablet */
     @media (max-width: 960px) {
       .hero {
         min-height: auto;
@@ -977,7 +976,7 @@
       }
     }
 
-    /* mulai dari sini tampilan HP, semuanya jadi satu kolom */
+    /* HP */
     @media (max-width: 768px) {
       .menu-btn {
         display: inline-flex;
@@ -1061,7 +1060,7 @@
       }
     }
 
-    /* kalau layarnya pendek, bubble pindah ke samping biar gak nutupin tombol */
+    /* Layar Pendek */
     @media (min-width: 769px) and (max-height: 760px) {
       .chibi-guide {
         flex-direction: row-reverse;
@@ -1081,7 +1080,7 @@
       }
     }
 
-    /* HP yang layarnya kecil */
+    /* HP Kecil */
     @media (max-width: 480px) {
       .container {
         width: 92%;
@@ -1151,7 +1150,7 @@
 
 <body>
 
-  <!-- undangan pembuka sebelum masuk ke website -->
+  <!-- Halaman Undangan -->
   <div class="intro" id="intro" aria-hidden="true" hidden>
     <div class="intro-panel">
       <img src="IMG_2486.png" alt="" class="intro-flower top">
@@ -1170,13 +1169,12 @@
   </div>
   <script>
     (function () {
-      const INTRO_DURATION = 2600; // 2600 = 2,6 detik, ganti aja kalau kelamaan
+      const INTRO_DURATION = 2600; // Durasi Undangan
 
       const root = document.documentElement;
       const theme = localStorage.getItem("theme");
       if (theme) root.setAttribute("data-theme", theme);
 
-      // panelnya dibikin dua, buat sisi kiri sama kanan
       const intro = document.getElementById("intro");
       const left = intro.querySelector(".intro-panel");
       const right = left.cloneNode(true);
@@ -1195,7 +1193,6 @@
         setTimeout(() => intro.remove(), 1300);
       }
 
-      // tunggu fontnya kebaca dulu, tapi jangan lebih dari 0,8 detik
       const wait = new Promise((resolve) => setTimeout(resolve, 800));
       const font = document.fonts.load('1em "Great Vibes"').catch(() => {});
       Promise.race([font, wait]).then(() => {
@@ -1203,14 +1200,13 @@
         setTimeout(openIntro, INTRO_DURATION);
       });
 
-      // yang gak sabar bisa klik atau scroll buat langsung masuk
       ["click", "wheel", "touchmove", "keydown"].forEach((name) => {
         window.addEventListener(name, openIntro, { once: true, passive: true });
       });
     })();
   </script>
 
-  <!-- kelopak bunga jatuh -->
+  <!-- Kelopak Bunga -->
   <div class="sakura-layer" aria-hidden="true">
     <span class="petal"></span>
     <span class="petal"></span>
@@ -1221,13 +1217,13 @@
     <span class="petal"></span>
   </div>
 
-  <!-- chibi di pojok kiri bawah -->
+  <!-- Chibi -->
   <div class="chibi-guide" aria-hidden="true">
     <div class="chibi-guide-bubble" id="chibiBubble">Hi, saya Wendy Lanjaya! ✦</div>
     <img src="chibi-peek.png" alt="Wendy Chibi Guide">
   </div>
 
-  <!-- menu atas -->
+  <!-- Header & Navbar -->
   <header>
     <div class="container">
       <nav>
@@ -1261,7 +1257,7 @@
     </div>
   </header>
 
-  <!-- perkenalan singkat -->
+  <!-- Home -->
   <main>
     <section class="hero" id="home" data-chibi="Hi, saya Wendy Lanjaya! ✦">
       <img src="IMG_2486.png" alt="" class="sakura-top-right" aria-hidden="true">
@@ -1297,7 +1293,7 @@
       </div>
     </section>
 
-    <!-- tentang aku -->
+    <!-- Tentang -->
     <section id="about" data-chibi="Tentang saya ✦">
       <div class="container">
         <div class="about-grid">
@@ -1341,7 +1337,7 @@
       </div>
     </section>
 
-    <!-- skill & tools yang biasa aku pakai -->
+    <!-- Skill -->
     <section id="skills" data-chibi="Skill saya ✦">
       <div class="container">
         <div class="section-title">
@@ -1395,7 +1391,7 @@
       </div>
     </section>
 
-    <!-- project selama kuliah -->
+    <!-- Project -->
     <section id="projects" data-chibi="Karya saya ✦">
       <div class="container">
         <div class="section-title">
@@ -1406,16 +1402,19 @@
 
         <div class="projects-grid">
           <article class="project-card">
-            <div class="project-number">PROJECT 01</div>
-            <h3 data-i18n="p1.title">Analisis Data</h3>
+            <div class="project-number">PROJECT 01 • <span data-i18n="tag.group">Kelompok</span></div>
+            <h3 data-i18n="p1.title">Prediksi Penyelesaian Kasus Kriminal LA</h3>
             <p data-i18n="p1.text">
-              Project analisis data menggunakan Python untuk melakukan
-              eksplorasi dan analisis terhadap dataset.
+              Mengolah 231.823 data kriminal Los Angeles tahun 2023 untuk
+              melihat polanya per bulan, area, dan jam, lalu memprediksi
+              kasus mana yang akan selesai. Model Random Forest mencapai
+              ROC-AUC 0,84.
             </p>
             <div class="project-tech">
               <span>Python</span>
               <span>Google Colab</span>
               <span data-i18n="term.analysis">Data Analysis</span>
+              <span data-i18n="term.ml">Machine Learning</span>
             </div>
             <a href="https://colab.research.google.com/drive/18oJZq8pJuJMyR7ezYRAopdww5M0loEg7?usp=sharing&pli=1" target="_blank" class="project-link" data-i18n="link.project">
               Lihat Project →
@@ -1423,11 +1422,13 @@
           </article>
 
           <article class="project-card">
-            <div class="project-number">PROJECT 02</div>
-            <h3 data-i18n="term.cleaning">Data Cleaning</h3>
+            <div class="project-number">PROJECT 02 • <span data-i18n="tag.solo">Individu</span></div>
+            <h3 data-i18n="p2.title">Data Cleaning & Analisis Penangkapan di LA</h3>
             <p data-i18n="p2.text">
-              Project data cleaning menggunakan Python untuk mempersiapkan
-              dataset sebelum digunakan untuk proses analisis.
+              Memakai data yang sama dengan Project 01, tapi fokus ke
+              kualitas data dan faktor yang berkaitan dengan penangkapan.
+              Kasus yang melibatkan senjata lebih sering berujung
+              penangkapan (15,5%) daripada yang tidak (4,8%).
             </p>
             <div class="project-tech">
               <span>Python</span>
@@ -1441,10 +1442,11 @@
 
           <article class="project-card">
             <div class="project-number">PROJECT 03</div>
-            <h3 data-i18n="p3.title">Dashboard Analitik</h3>
+            <h3 data-i18n="p3.title">Analisis Revenue Sepatu Olahraga</h3>
             <p data-i18n="p3.text">
-              Dashboard untuk memvisualisasikan data dan menyajikan
-              informasi dalam bentuk visual yang lebih mudah dipahami.
+              Dashboard revenue sepatu olahraga di 6 negara. Jerman tumbuh
+              paling tinggi (+8,1%), sedangkan Amerika Serikat turun paling
+              dalam (-10%).
             </p>
             <div class="project-tech">
               <span>Tableau</span>
@@ -1457,11 +1459,12 @@
           </article>
 
           <article class="project-card">
-            <div class="project-number">PROJECT 04</div>
-            <h3 data-i18n="p4.title">Dashboard — Data Engineering</h3>
+            <div class="project-number">PROJECT 04 • <span data-i18n="tag.group">Kelompok</span></div>
+            <h3 data-i18n="p4.title">Dashboard Pariwisata Indonesia</h3>
             <p data-i18n="p4.text">
-              Project dashboard menggunakan Power BI untuk menyajikan
-              data dalam bentuk visualisasi dan dashboard interaktif.
+              Dashboard interaktif dua halaman: ringkasan nasional dan
+              faktor luar seperti curah hujan, suhu, dan tren pencarian
+              Google di 5 provinsi.
             </p>
             <div class="project-tech">
               <span>Power BI</span>
@@ -1475,11 +1478,12 @@
 
           <article class="project-card">
             <div class="project-number">PROJECT 05</div>
-            <h3 data-i18n="p5.title">HCI — Prototype Interaktif</h3>
+            <h3 data-i18n="p5.title">ShipDecKK — Website Penjualan Kapal</h3>
             <p data-i18n="p5.text">
-              Project Human-Computer Interaction berupa prototype
-              aplikasi yang dibuat dengan memperhatikan user interface
-              dan user experience.
+              Prototype website penjualan kapal untuk mata kuliah
+              Human-Computer Interaction. Ada 13 tampilan, dari halaman
+              pembuka, daftar dan masuk, galeri kapal, layanan, sampai
+              form berlangganan.
             </p>
             <div class="project-tech">
               <span>Figma</span>
@@ -1494,7 +1498,7 @@
       </div>
     </section>
 
-    <!-- sertifikat -->
+    <!-- Sertifikat -->
     <section id="certificates" data-chibi="Sertifikat saya ✦">
       <div class="container">
         <div class="section-title">
@@ -1505,7 +1509,7 @@
         <div class="cert-grid">
           <div class="cert-card">
             <div>
-              <h3 data-i18n="cert.python">Sertifikat Python</h3>
+              <h3 data-i18n="cert.python">Sertifikat Python (Basic)</h3>
               <p>HackerRank</p>
             </div>
             <a href="https://www.hackerrank.com/certificates/iframe/bbcfa1d3115d" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
@@ -1513,7 +1517,7 @@
 
           <div class="cert-card">
             <div>
-              <h3 data-i18n="cert.sql">Sertifikat SQL</h3>
+              <h3 data-i18n="cert.sql">Sertifikat SQL (Advanced)</h3>
               <p>HackerRank</p>
             </div>
             <a href="https://www.hackerrank.com/certificates/iframe/34ec5e28e8c4" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
@@ -1521,7 +1525,7 @@
 
           <div class="cert-card">
             <div>
-              <h3 data-i18n="cert.java">Sertifikat Java</h3>
+              <h3 data-i18n="cert.java">Sertifikat Java (Basic)</h3>
               <p>HackerRank</p>
             </div>
             <a href="https://www.hackerrank.com/certificates/iframe/543542cc3cb1" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
@@ -1529,7 +1533,7 @@
 
           <div class="cert-card">
             <div>
-              <h3>Python</h3>
+              <h3>Python Intermediate</h3>
               <p>SoloLearn</p>
             </div>
             <a href="https://www.sololearn.com/certificates/CC-NPBOAKZB" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
@@ -1545,7 +1549,7 @@
 
           <div class="cert-card">
             <div>
-              <h3>C Programming</h3>
+              <h3>C Intermediate</h3>
               <p>SoloLearn</p>
             </div>
             <a href="https://www.sololearn.com/certificates/CC-6QJ0UXWB" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
@@ -1553,7 +1557,7 @@
 
           <div class="cert-card">
             <div>
-              <h3>Java</h3>
+              <h3>Java Intermediate</h3>
               <p>SoloLearn</p>
             </div>
             <a href="https://www.sololearn.com/certificates/CC-D3FRJEHO" target="_blank" class="cert-link" data-i18n="link.view">Lihat →</a>
@@ -1562,7 +1566,7 @@
       </div>
     </section>
 
-    <!-- kontak -->
+    <!-- Kontak -->
     <section id="contact" data-chibi="Hubungi saya ✦">
       <div class="container">
         <div class="contact-box">
@@ -1583,7 +1587,7 @@
     </section>
   </main>
 
-  <!-- penutup -->
+  <!-- Footer -->
   <footer>
     <div class="container" data-i18n="footer">
       © 2026 Wendy Lanjaya. Dibuat dengan HTML & CSS.
@@ -1591,7 +1595,7 @@
   </footer>
 
   <script>
-    // ganti mode terang / gelap, pilihannya disimpan di browser
+    // Dark Mode
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("theme");
 
@@ -1611,7 +1615,7 @@
       }
     });
 
-    // buka tutup menu di HP
+    // Menu HP
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
@@ -1628,7 +1632,7 @@
       });
     });
 
-    // omongan chibi ganti sesuai bagian yang lagi dilihat
+    // Bubble Chibi
     const chibiBubble = document.getElementById("chibiBubble");
     const sections = document.querySelectorAll("section[data-chibi]");
     let activeSection = document.getElementById("home");
@@ -1659,9 +1663,7 @@
 
     sections.forEach((section) => observer.observe(section));
 
-    // terjemahan inggris & mandarin
-    // yang bahasa indonesia langsung dari HTML di atas, jadi kalau mau ganti ya di sana
-    // kalau ada yang belum diterjemahin, yang muncul teks indonesianya
+    // Ganti Bahasa
     const translations = {
       en: {
         "nav.about": "About",
@@ -1690,23 +1692,27 @@
         "projects.label": "03 — Projects",
         "projects.title": "Selected Projects",
         "projects.text": "Some of the projects I've worked on during university.",
-        "p1.title": "Data Analysis",
-        "p1.text": "A data analysis project using Python to explore and analyze a dataset.",
-        "p2.text": "A data cleaning project using Python to prepare a dataset for analysis.",
-        "p3.title": "Analytics Dashboard",
-        "p3.text": "A dashboard that visualizes data and presents information in a form that is easier to understand.",
-        "p4.text": "A Power BI project that presents data through visualizations and an interactive dashboard.",
-        "p5.title": "HCI — Interactive Prototype",
-        "p5.text": "A Human-Computer Interaction project: an app prototype designed with user interface and user experience in mind.",
+        "tag.group": "Group project",
+        "tag.solo": "Individual project",
+        "p1.title": "Predicting Crime Case Clearance in LA",
+        "p1.text": "Explored 231,823 Los Angeles crime records from 2023 to find patterns by month, area, and hour, then predicted which cases would be cleared. The Random Forest model reached a ROC-AUC of 0.84.",
+        "p2.title": "Data Cleaning & Arrest Analysis in LA",
+        "p2.text": "Uses the same data as Project 01, but focuses on data quality and the factors linked to arrests. Cases involving a weapon led to an arrest more often (15.5%) than those without one (4.8%).",
+        "p3.title": "Sports Footwear Revenue Analysis",
+        "p3.text": "A revenue dashboard for sports footwear across 6 countries. Germany grew the most (+8.1%), while the United States fell the furthest (-10%).",
+        "p4.title": "Indonesia Tourism Dashboard",
+        "p4.text": "A two-page interactive dashboard: a national overview, plus external factors such as rainfall, temperature, and Google search trends across 5 provinces.",
+        "p5.title": "ShipDecKK — Ship Sales Website",
+        "p5.text": "A ship sales website prototype for a Human-Computer Interaction course. It has 13 screens, from the welcome page, sign-up, and login to the ship gallery, services, and subscription form.",
         "link.project": "View Project →",
         "link.dashboard": "View Dashboard →",
         "link.prototype": "View Prototype →",
 
         "certs.label": "04 — Certificates",
         "certs.title": "My Certificates",
-        "cert.python": "Python Certificate",
-        "cert.sql": "SQL Certificate",
-        "cert.java": "Java Certificate",
+        "cert.python": "Python Certificate (Basic)",
+        "cert.sql": "SQL Certificate (Advanced)",
+        "cert.java": "Java Certificate (Basic)",
         "link.view": "View →",
 
         "contact.title": "Let's Connect",
@@ -1763,28 +1769,32 @@
         "term.wire": "线框图",
         "term.protot": "原型设计",
         "term.proto": "原型",
+        "term.ml": "机器学习",
 
         "projects.label": "03 — 作品",
         "projects.title": "精选项目",
         "projects.text": "我在大学期间完成的部分项目。",
-        "p1.title": "数据分析",
-        "p1.text": "使用 Python 对数据集进行探索和分析的项目。",
-        "p2.text": "使用 Python 清洗数据集，为后续分析做准备的项目。",
-        "p3.title": "数据分析仪表板",
-        "p3.text": "将数据可视化，以更易理解的方式呈现信息的仪表板。",
-        "p4.title": "仪表板 — 数据工程",
-        "p4.text": "使用 Power BI 制作的项目，通过可视化图表和交互式仪表板呈现数据。",
-        "p5.title": "HCI — 交互式原型",
-        "p5.text": "人机交互项目：一个注重用户界面和用户体验的应用原型。",
+        "tag.group": "小组项目",
+        "tag.solo": "个人项目",
+        "p1.title": "洛杉矶犯罪案件结案预测",
+        "p1.text": "分析 2023 年洛杉矶的 231,823 条犯罪记录，找出案件在月份、地区和时段上的规律，并预测哪些案件能够结案。随机森林模型的 ROC-AUC 达到 0.84。",
+        "p2.title": "洛杉矶数据清洗与逮捕分析",
+        "p2.text": "使用与 PROJECT 01 相同的数据，但重点关注数据质量以及与逮捕相关的因素。涉及武器的案件逮捕率（15.5%）高于不涉及武器的案件（4.8%）。",
+        "p3.title": "运动鞋营收分析",
+        "p3.text": "展示 6 个国家运动鞋营收的仪表板。德国增长最快（+8.1%），美国下降最多（-10%）。",
+        "p4.title": "印尼旅游仪表板",
+        "p4.text": "两页交互式仪表板：全国概览，以及 5 个省份的降雨量、气温和谷歌搜索趋势等外部因素。",
+        "p5.title": "ShipDecKK — 船舶销售网站",
+        "p5.text": "为人机交互课程设计的船舶销售网站原型，共 13 个界面，包括欢迎页、注册与登录、船舶图库、服务和订阅表单。",
         "link.project": "查看项目 →",
         "link.dashboard": "查看仪表板 →",
         "link.prototype": "查看原型 →",
 
         "certs.label": "04 — 证书",
         "certs.title": "我的证书",
-        "cert.python": "Python 证书",
-        "cert.sql": "SQL 证书",
-        "cert.java": "Java 证书",
+        "cert.python": "Python 证书（初级）",
+        "cert.sql": "SQL 证书（高级）",
+        "cert.java": "Java 证书（初级）",
         "link.view": "查看 →",
 
         "contact.title": "保持联系",
@@ -1805,7 +1815,6 @@
     const langMenu = document.getElementById("langMenu");
     const translatable = document.querySelectorAll("[data-i18n]");
 
-    // simpan dulu teks indonesianya, biar bisa balik lagi
     translatable.forEach((el) => (el.originalText = el.innerHTML));
     sections.forEach((section) => (section.originalChibi = section.getAttribute("data-chibi")));
 
